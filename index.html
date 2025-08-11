@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destan Finansal Case</title>
+    
+    <!-- External CSS - Harici CSS dosyası -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header - Üst menü -->
+    <header class="header">
+        <nav class="nav-container">
+            <div class="logo">
+                <img src="23b61e94.png" alt="Destan Finansal Logo">
+                <span class="logo-text">Destan Finansal</span>
+            </div>
+            
+            <!-- Navigation menu - Navigasyon menüsü -->
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home">Ana Sayfa</a></li>
+                <li><a href="#features">Özellikler</a></li>
+                <li><a href="#products">Ürünler</a></li>
+                <li><a href="#dashboard">Dashboard</a></li>
+                <li><a href="#contact">İletişim</a></li>
+                <li><a href="#about">Hakkımızda</a></li>
+            </ul>
+            
+            <!-- Auth buttons - Kimlik doğrulama butonları -->
+            <div class="auth-buttons">
+                <button class="auth-btn login-btn" id="loginBtn">Giriş Yap</button>
+                <button class="auth-btn register-btn" id="registerBtn">Kayıt Ol</button>
+            </div>
+            
+            <!-- User menu - Kullanıcı menüsü (giriş yapıldıktan sonra görünür) -->
+            <div class="user-menu" id="userMenu" style="display: none;">
+                <div class="user-info">
+                    <span class="user-name" id="userName">Kullanıcı</span>
+                    <div class="user-avatar">👤</div>
+                </div>
+                <div class="user-dropdown">
+                    <a href="#dashboard" class="dropdown-item">Dashboard</a>
+                    <a href="#profile" class="dropdown-item">Profil</a>
+                    <a href="#settings" class="dropdown-item">Ayarlar</a>
+                    <button class="dropdown-item logout-btn" id="logoutBtn">Çıkış Yap</button>
+                </div>
+            </div>
+            
+            <!-- Mobile menu button - Mobil menü butonu -->
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                ☰
+            </button>
+        </nav>
+    </header>
+
+    <!-- Main content - Ana içerik -->
+    <main class="main-content">
+        <!-- Hero section - Ana banner -->
+        <section class="hero" id="home">
+            <h1>Destan Finansal Çözümleri</h1>
+            <p>Finansal geleceğinizi güvenle planlayın, hedeflerinize ulaşın</p>
+            <a href="#contact" class="cta-button">Hemen Başlayın</a>
+        </section>
+
+        <!-- Features section - Özellikler -->
+        <section class="features" id="features">
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>Yatırım Danışmanlığı</h3>
+                <p>Uzman ekibimizle birlikte en uygun yatırım stratejilerini belirleyin</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Portföy Yönetimi</h3>
+                <p>Risk profilinize uygun portföy çeşitlendirme ve yönetim hizmetleri</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3>Risk Analizi</h3>
+                <p>Detaylı risk analizi ile güvenli yatırım kararları alın</p>
+            </div>
+        </section>
+
+        <!-- Products section - Ürünler bölümü -->
+        <section class="products" id="products">
+            <h2 class="section-title">Finansal Ürünlerimiz</h2>
+            <p class="section-subtitle">İhtiyaçlarınıza uygun en iyi çözümleri keşfedin</p>
+            
+            <div class="products-grid">
+                <div class="product-card" data-category="investment">
+                    <div class="product-image">📈</div>
+                    <div class="product-content">
+                        <h3>Yatırım Fonları</h3>
+                        <p>Profesyonel yönetim ile çeşitli yatırım seçenekleri</p>
+                        <div class="product-features">
+                            <span class="feature-tag">Düşük Risk</span>
+                            <span class="feature-tag">Uzun Vadeli</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="price-label">Minimum Yatırım:</span>
+                            <span class="price-amount">₺1,000</span>
+                        </div>
+                        <button class="product-btn select-product" data-product="investment-funds">
+                            Ürünü Seç
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="product-card" data-category="savings">
+                    <div class="product-image">🏦</div>
+                    <div class="product-content">
+                        <h3>Tasarruf Hesapları</h3>
+                        <p>Yüksek faiz oranları ile tasarruflarınızı değerlendirin</p>
+                        <div class="product-features">
+                            <span class="feature-tag">Güvenli</span>
+                            <span class="feature-tag">Esnek</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="price-label">Minimum Bakiye:</span>
+                            <span class="price-amount">₺100</span>
+                        </div>
+                        <button class="product-btn select-product" data-product="savings-account">
+                            Ürünü Seç
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="product-card" data-category="insurance">
+                    <div class="product-image">🛡️</div>
+                    <div class="product-content">
+                        <h3>Hayat Sigortası</h3>
+                        <p>Geleceğinizi ve ailenizi güvence altına alın</p>
+                        <div class="product-features">
+                            <span class="feature-tag">Kapsamlı</span>
+                            <span class="feature-tag">Uygun Fiyat</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="price-label">Aylık Prim:</span>
+                            <span class="price-amount">₺50</span>
+                        </div>
+                        <button class="product-btn select-product" data-product="life-insurance">
+                            Ürünü Seç
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="product-card" data-category="credit">
+                    <div class="product-image">💳</div>
+                    <div class="product-content">
+                        <h3>Kredi Çözümleri</h3>
+                        <p>Uygun faiz oranları ile ihtiyaçlarınızı karşılayın</p>
+                        <div class="product-features">
+                            <span class="feature-tag">Hızlı</span>
+                            <span class="feature-tag">Esnek Ödeme</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="price-label">Maksimum Tutar:</span>
+                            <span class="price-amount">₺500,000</span>
+                        </div>
+                        <button class="product-btn select-product" data-product="credit-solutions">
+                            Ürünü Seç
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product filters - Ürün filtreleri -->
+            <div class="product-filters">
+                <button class="filter-btn active" data-filter="all">Tümü</button>
+                <button class="filter-btn" data-filter="investment">Yatırım</button>
+                <button class="filter-btn" data-filter="savings">Tasarruf</button>
+                <button class="filter-btn" data-filter="insurance">Sigorta</button>
+                <button class="filter-btn" data-filter="credit">Kredi</button>
+            </div>
+        </section>
+
+        <!-- Dashboard section - Dashboard bölümü -->
+        <section class="dashboard" id="dashboard">
+            <h2 class="section-title">Kullanıcı Dashboard</h2>
+            <p class="section-subtitle">Finansal durumunuzu takip edin ve yönetin</p>
+            
+            <div class="dashboard-grid">
+                <!-- Portfolio Summary - Portföy özeti -->
+                <div class="dashboard-card portfolio-summary">
+                    <h3>Portföy Özeti</h3>
+                    <div class="portfolio-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Toplam Varlık</span>
+                            <span class="stat-value" id="totalAssets">₺0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Günlük Kazanç</span>
+                            <span class="stat-value positive" id="dailyGain">₺0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Toplam Kazanç</span>
+                            <span class="stat-value positive" id="totalGain">₺0</span>
+                        </div>
+                    </div>
+                    <div class="portfolio-chart">
+                        <canvas id="portfolioChart" width="300" height="150"></canvas>
+                    </div>
+                </div>
+                
+                <!-- Recent Transactions - Son işlemler -->
+                <div class="dashboard-card recent-transactions">
+                    <h3>Son İşlemler</h3>
+                    <div class="transactions-list" id="transactionsList">
+                        <div class="transaction-item">
+                            <div class="transaction-icon">📈</div>
+                            <div class="transaction-details">
+                                <span class="transaction-title">Yatırım Fonu Alımı</span>
+                                <span class="transaction-date">Bugün, 14:30</span>
+                            </div>
+                            <span class="transaction-amount positive">+₺1,000</span>
+                        </div>
+                        <div class="transaction-item">
+                            <div class="transaction-icon">🏦</div>
+                            <div class="transaction-details">
+                                <span class="transaction-title">Tasarruf Hesabı</span>
+                                <span class="transaction-date">Dün, 09:15</span>
+                            </div>
+                            <span class="transaction-amount positive">+₺500</span>
+                        </div>
+                    </div>
+                    <button class="view-all-btn">Tümünü Gör</button>
+                </div>
+                
+                <!-- Quick Actions - Hızlı işlemler -->
+                <div class="dashboard-card quick-actions">
+                    <h3>Hızlı İşlemler</h3>
+                    <div class="action-buttons">
+                        <button class="action-btn" id="addFundsBtn">
+                            <span class="action-icon">💰</span>
+                            Para Ekle
+                        </button>
+                        <button class="action-btn" id="withdrawBtn">
+                            <span class="action-icon">💸</span>
+                            Para Çek
+                        </button>
+                        <button class="action-btn" id="transferBtn">
+                            <span class="action-icon">🔄</span>
+                            Transfer
+                        </button>
+                        <button class="action-btn" id="investBtn">
+                            <span class="action-icon">📊</span>
+                            Yatırım Yap
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Goals - Hedefler -->
+                <div class="dashboard-card goals">
+                    <h3>Finansal Hedefler</h3>
+                    <div class="goals-list" id="goalsList">
+                        <div class="goal-item">
+                            <div class="goal-info">
+                                <span class="goal-title">Ev Alımı</span>
+                                <span class="goal-target">₺2,000,000</span>
+                            </div>
+                            <div class="goal-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 35%"></div>
+                                </div>
+                                <span class="progress-text">35%</span>
+                            </div>
+                        </div>
+                        <div class="goal-item">
+                            <div class="goal-info">
+                                <span class="goal-title">Emeklilik</span>
+                                <span class="goal-target">₺5,000,000</span>
+                            </div>
+                            <div class="goal-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 20%"></div>
+                                </div>
+                                <span class="progress-text">20%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="add-goal-btn">Yeni Hedef Ekle</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact form - İletişim formu -->
+        <section class="contact-form" id="contact">
+            <h2>Bizimle İletişime Geçin</h2>
+            
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="name">Ad Soyad:</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">E-posta:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Telefon:</label>
+                    <input type="tel" id="phone" name="phone">
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Mesajınız:</label>
+                    <textarea id="message" name="message" rows="5" required></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn">Gönder</button>
+            </form>
+        </section>
+    </main>
+
+    <!-- Footer - Alt bilgi -->
+    <footer class="footer">
+        <p>&copy; 2024 Destan Finansal. Tüm hakları saklıdır.</p>
+        <p>Geliştirici:www.cotneo.com</p>
+    </footer>
+
+    <!-- ========================================
+         AUTH MODALS - KİMLİK DOĞRULAMA MODALLARI
+         ======================================== -->
+
+    <!-- Login Modal - Giriş Modalı -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Giriş Yap</h2>
+                <button class="close-btn" id="closeLoginModal">&times;</button>
+            </div>
+            
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label for="loginEmail">E-posta:</label>
+                    <input type="email" id="loginEmail" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="loginPassword">Şifre:</label>
+                    <input type="password" id="loginPassword" name="password" required>
+                </div>
+                
+                <div class="form-group checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="rememberMe" name="rememberMe">
+                        <span class="checkmark"></span>
+                        Beni hatırla
+                    </label>
+                </div>
+                
+                <button type="submit" class="submit-btn">Giriş Yap</button>
+                
+                <div class="form-footer">
+                    <a href="#" class="forgot-password">Şifremi unuttum</a>
+                    <p>Hesabınız yok mu? <a href="#" class="switch-to-register">Kayıt ol</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal - Kayıt Modalı -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Kayıt Ol</h2>
+                <button class="close-btn" id="closeRegisterModal">&times;</button>
+            </div>
+            
+            <form id="registerForm" class="auth-form">
+                <div class="form-group">
+                    <label for="registerName">Ad Soyad:</label>
+                    <input type="text" id="registerName" name="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="registerEmail">E-posta:</label>
+                    <input type="email" id="registerEmail" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="registerPhone">Telefon:</label>
+                    <input type="tel" id="registerPhone" name="phone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="registerPassword">Şifre:</label>
+                    <input type="password" id="registerPassword" name="password" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirmPassword">Şifre Tekrar:</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" required>
+                </div>
+                
+                <div class="form-group checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="termsAccepted" name="termsAccepted" required>
+                        <span class="checkmark"></span>
+                        <a href="#" class="terms-link">Kullanım şartlarını</a> kabul ediyorum
+                    </label>
+                </div>
+                
+                <button type="submit" class="submit-btn">Kayıt Ol</button>
+                
+                <div class="form-footer">
+                    <p>Zaten hesabınız var mı? <a href="#" class="switch-to-login">Giriş yap</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Overlay - Modal Arka Planı -->
+    <div class="modal-overlay" id="modalOverlay"></div>
+
+    <!-- External JavaScript - Harici JavaScript dosyası -->
+    <script src="script.js"></script>
+</body>
+</html> 
